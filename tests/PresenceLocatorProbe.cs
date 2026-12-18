@@ -11,7 +11,7 @@ class PresenceLocatorProbe
         if (args.Length == 2 && args[1] == "--expect-unsupported")
         {
             try { using (var stream = new MemoryStream(image)) PresenceImageLocator.ReadAudited(stream); }
-            catch (InvalidDataException) { Console.WriteLine("Unaudited build rejected after discovery."); return 0; }
+            catch (InvalidDataException e) { Console.WriteLine(e.Message); return 0; }
             return 1;
         }
         using (var stream = new MemoryStream(image)) PresenceImageLocator.ReadAudited(stream);

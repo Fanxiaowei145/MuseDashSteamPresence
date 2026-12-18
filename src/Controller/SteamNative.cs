@@ -73,8 +73,7 @@ namespace MuseDashSteamPresence
                 shared = getShared(engine, user, pipe);
                 friends = getFriends(engine, user, pipe);
                 if (shared == IntPtr.Zero || friends == IntPtr.Zero) throw new InvalidOperationException("Steam interfaces unavailable.");
-                // The three wrappers were independently verified on disk and in
-                // a successful external-process round-trip test. No guessed ABI.
+                // Compare each live slot with the independently located on-disk method.
                 allocateShared = BindLocated<AllocateShared>(shared,module,0,profile.Shared[0]);
                 releaseShared = BindLocated<ReleaseShared>(shared,module,1,profile.Shared[1]);
                 sendStatus = BindLocated<SendMessage>(shared,module,2,profile.Shared[2]);

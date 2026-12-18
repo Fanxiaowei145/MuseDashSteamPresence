@@ -78,6 +78,40 @@ namespace MuseDashSteamPresence
             return new SteamBuild.Profile(reader.ReadSlots(".?AVIClientSharedConnectionMap@@",0,1,2),
                 reader.ReadSlots(".?AVCSteamClient@@",13,69),reader.ReadSlots(".?AVIClientFriendsMap@@",23,24));
         }
+        // Diagnostic evidence only. Neither a schema nor a diagnostic string
+        // establishes the behavior of the receiving Steam process.
+        internal string DescribeUnknown()
+        {
+            const string schemaHash = "F3C97AB65ABCE7D27732A79F122B8C69C4B13B04C139265200B871E55D017F5C";
+            const int schemaLength = 1179;
+            // Protobuf repeated DescriptorProto field, its encoded size and name.
+            byte[] name = Encoding.ASCII.GetBytes("CMsgClientGamesPlayed");
+            byte[] marker = new byte[5 + name.Length];
+            marker[0] = 0x22;
+            marker[1] = (byte)((schemaLength & 127) | 128);
+            marker[2] = (byte)(schemaLength >> 7);
+            marker[3] = 0x0a;
+            marker[4] = (byte)name.Length;
+            Array.Copy(name,0,marker,5,name.Length);
+            int count = 0;
+            bool same = false;
+            foreach (int match in Matches(marker))
+            {
+                count++;
+                int start = match + 3;
+                if (count > 1 || start > image.Length - schemaLength) break;
+                Rva(start,schemaLength);
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                    same = BitConverter.ToString(sha.ComputeHash(image,start,schemaLength)).Replace("-","") == schemaHash;
+            }
+            const string prefix = "Re-entering DispatchCallback, this is dangerous.";
+            bool shortForm = System.Linq.Enumerable.Any(Matches(Encoding.ASCII.GetBytes(prefix + "\0")));
+            bool detailed = System.Linq.Enumerable.Any(Matches(Encoding.ASCII.GetBytes(prefix +
+                "  New callback %d, still running callback %d listener %s in job %s\0")));
+            string diagnostic = shortForm == detailed ? "unrecognized" : (shortForm ? "short" : "detailed");
+            return "message schema=" + (count == 1 && same ? "matches" : "unverified") +
+                "; callback diagnostic=" + diagnostic + "; full send path unverified; sending disabled.";
+        }
         public static SteamBuild.Profile ReadAudited(Stream stream)
         {
             if (stream.Length > 128 * 1024 * 1024) throw new InvalidDataException("Steam image exceeds limit.");
@@ -88,7 +122,8 @@ namespace MuseDashSteamPresence
                 var located = Locate(bytes);
                 bool equivalent;
                 var audited = SteamBuild.Identify(bytes, out equivalent);
-                if (audited == null || !Equal(located.Shared,audited.Shared) || !Equal(located.Engine,audited.Engine) || !Equal(located.Friends,audited.Friends))
+                if (audited == null) throw new InvalidDataException(new PresenceImageLocator(bytes).DescribeUnknown());
+                if (!Equal(located.Shared,audited.Shared) || !Equal(located.Engine,audited.Engine) || !Equal(located.Friends,audited.Friends))
                     throw new InvalidDataException("Presence locator audit failed; sending disabled.");
                 return located;
             }

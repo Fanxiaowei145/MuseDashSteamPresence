@@ -39,3 +39,7 @@ unaudited executable is insufficient to enable sending.
 
 2026-11-23：用当时正在使用的 Steam 完成独立定位测试。好友确认看到曲名，
 选歌、打歌、返回选歌均有本地回读记录，用户确认好友与聊天全程在线。
+
+## 0.5.5-test.2
+
+The December build is accepted by exact SHA-256 only. The locator still checks all seven methods against the profile and live slots. A matching message schema alone never enables sending.
