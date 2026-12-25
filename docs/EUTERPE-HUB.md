@@ -1,6 +1,6 @@
 # Euterpe Hub 发布资料
 
-当前提供 **0.5.5-test.2** 单 DLL 预发布构建，主 DLL 的 `MelonInfo.Version` 为 **0.5.5**。它已内嵌配套文件；不要求 Hub 增加 ZIP 安装功能，不新增 MuseDashMirror 依赖。**准备好文件不等于 Hub 已审核通过。**
+当前提供 **0.5.6-test.1** 单 DLL 预发布构建，主 DLL 的 `MelonInfo.Version` 为 **0.5.6**。它已内嵌配套文件；不要求 Hub 增加 ZIP 安装功能，不新增 MuseDashMirror 依赖。**准备好文件不等于 Hub 已审核通过。**
 
 ## 创建模组页
 
@@ -11,13 +11,13 @@
 | 文件名 | `MuseDashSteamPresence.dll`，请明确填写，以匹配早期组件和独立启停的路径 |
 | GitHub 仓库 | 公开源码后填写实际 `owner/repo`，目前没有远端地址时留空，不填示例地址 |
 | 配置文件 | 留空，使用本项目独立设置窗口，不把嵌套 XML 当成 UserData 根目录文件 |
-| 游戏版本 | `6.7.0`，当前测试环境；尚未验证所有版本，不填 `*` |
+| 游戏版本 | `6.10.0` 为本次实测版本，其他版本不保证兼容 |
 | MelonLoader 版本 | `0.7.3`，不要沿用表单示例 0.6.1 |
 | 模组依赖 | 留空，本项目不需要其他 Hub 模组 |
 | 库依赖 | 留空，不把本项目辅助 EXE、Bootstrap 或 MelonLoader 自带组件冒充 Hub 库依赖 |
 | 不兼容模组 | 目前无确认名单，留空；不要把未验证的环境填成已知冲突 |
 
-上传发布时选择 `artifacts/bin/MuseDashSteamPresence.dll`，不要传 ZIP、Bootstrap DLL、设置 EXE 或构建探针。文件旁的 SHA256 可核对具体构建。版本字段按实际 DLL 元数据填写 `0.5.5`，在描述和更新日志中明确“测试版”。
+上传发布时选择 `artifacts/bin/MuseDashSteamPresence.dll`，不要传 ZIP、Bootstrap DLL、设置 EXE 或构建探针。文件旁的 SHA256 可核对具体构建。版本字段按实际 DLL 元数据填写 `0.5.6`，在描述和更新日志中明确“测试版”。
 
 ## 可复制的中文描述
 

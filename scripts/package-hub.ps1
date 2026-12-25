@@ -34,7 +34,7 @@ $destination = Join-Path $OutputDirectory 'MuseDashSteamPresence.dll'
 Copy-Item -LiteralPath $main -Destination $destination
 $hash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText(($destination+'.sha256'),$hash+'  MuseDashSteamPresence.dll'+"`n",[Text.UTF8Encoding]::new($false))
-$fields = [ordered]@{ name=$info.name; author=$info.author; filename='MuseDashSteamPresence.dll'; releaseVersion=$info.version; distributionVersion=$version; gameVersion='6.7.0'; melonLoaderVersion='0.7.3'; repository=''; configFile=''; modDependencies=@(); libDependencies=@(); incompatibleMods=@(); sha256=$hash; submissionStatus='prepared locally, not submitted or approved' }
+$fields = [ordered]@{ name=$info.name; author=$info.author; filename='MuseDashSteamPresence.dll'; releaseVersion=$info.version; distributionVersion=$version; gameVersion='6.10.0'; melonLoaderVersion='0.7.3'; repository=''; configFile=''; modDependencies=@(); libDependencies=@(); incompatibleMods=@(); sha256=$hash; submissionStatus='prepared locally, not submitted or approved' }
 [IO.File]::WriteAllText((Join-Path $OutputDirectory 'hub-upload-fields.json'),($fields | ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $root 'docs\EUTERPE-HUB.md') -Destination $OutputDirectory
 Write-Output $destination

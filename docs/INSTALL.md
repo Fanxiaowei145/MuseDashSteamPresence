@@ -11,7 +11,7 @@
 
 - Steam 版 Muse Dash，Windows 10／11 x64，建议使用最新正式版 Steam；已核对 2026-11-01 当日无更新的构建 1792618285。仍需通过文件指纹检查。
 - MelonLoader **net6**。已验证版本 0.7.3，请先独立启动游戏一次，使加载器完成初始化。
-- 不要求安装其他模组；游戏测试环境为 Muse Dash 6.7.0。
+- 不要求安装其他模组；游戏测试环境为 Muse Dash 6.10.0。
 - 设置软件和辅助程序使用 Windows 的 .NET Framework，推荐已安装 4.8。
 - 当前 Steam 构建必须在[兼容范围](COMPATIBILITY.md)内，否则插件不会发送。
 

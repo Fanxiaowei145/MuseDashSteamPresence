@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(MuseDashSteamPresence.EarlyPresence), "Muse Dash Steam Presence Early Start", "0.5.5", "樊小胃")]
+[assembly: MelonInfo(typeof(MuseDashSteamPresence.EarlyPresence), "Muse Dash Steam Presence Early Start", "0.5.6", "樊小胃")]
 [assembly: MelonGame("PeroPeroGames", "MuseDash")]
 
 namespace MuseDashSteamPresence

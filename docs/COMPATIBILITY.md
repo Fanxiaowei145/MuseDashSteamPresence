@@ -1,19 +1,21 @@
 # 兼容范围与验证状态
 
-当前为 **0.5.5-test.2**。请作为受限兼容的实验性版本发布，开启 GitHub Release 的 **pre-release** 标记。
+当前为 **0.5.6-test.1**。请作为受限兼容的实验性版本发布，开启 GitHub Release 的 **pre-release** 标记。
 
 | 项目 | 已知范围 |
 | --- | --- |
 | 系统 | Windows x64；不提供 macOS、Linux／Proton 支持保证 |
-| 游戏 | Steam Muse Dash，AppID 774171；开发环境为 6.7.0 |
+| 游戏 | Steam Muse Dash，AppID 774171；本次实测版本为 6.10.0 |
 | 加载器 | MelonLoader 0.7.3 net6 |
 | 自制曲 | 可选 Euterpe 0.10.7；其他版本未验证 |
-| Steam | 建议最新正式版；已核对 2026-11-01 客户端构建 1792618285，仍要求下方 DLL 指纹匹配 |
+| Steam | 本次实测 steamclient64.dll 11.36.18.21，仍要求下方 DLL 指纹匹配 |
 | 辅助程序 | x64 .NET Framework 程序，推荐运行环境 4.8 |
 
 ## Steam 版本保护
 
-通信使用 Steam 的私有客户端接口，不是保证跨版本稳定的公开 Steamworks API。当前支持三个已核对的构建。控制器独立定位接口，并核对版本和运行时接口表。
+通信使用 Steam 的私有客户端接口，不是保证跨版本稳定的公开 Steamworks API。当前支持四个已核对的构建。控制器独立定位接口，并核对版本和运行时接口表。
+
+2026-12-25 新增支持 DLL **11.36.18.21**。修复12月23日Steam更新后好友列表不显示曲名的问题。已在喵斯快跑6.10.0实测，好友可见曲名，测试期间保持在线。升级保留原有设置。
 
 2026-12-18 新增支持 DLL **11.34.72.15**。修复 12 月 17 日 Steam 客户端更新后，好友列表不再显示曲名的问题。已在 Windows x64 上实测选歌和打歌状态，好友确认看到了正确曲名，测试期间好友与聊天保持在线。
 
@@ -25,6 +27,7 @@
 
 ```text
 steamclient64.dll
+SHA256 86733271337F4DA121BE79DBF1112373FFE1DC96484E4F5D8882F4BDAFE0A8B1
 SHA256 AB7EDED105E9C88BCD7A45FB34FC52A339AC99142725C53265AE98BF49F4D6B5
 SHA256 669FA08E259277FBF5A1DFE15CE88AFE734E89151194304B44D92F418DCC985B
 SHA256 253E0A11A4415B38C78A42F7BDD6ECC426455F06C1BA6453A48090DF3142DBBC

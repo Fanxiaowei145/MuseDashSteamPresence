@@ -43,3 +43,7 @@ unaudited executable is insufficient to enable sending.
 ## 0.5.5-test.2
 
 The December build is accepted by exact SHA-256 only. The locator still checks all seven methods against the profile and live slots. A matching message schema alone never enables sending.
+
+## 0.5.6-test.1
+
+Steam client DLL 11.36.18.21 is supported by exact SHA-256. All seven located methods must still match the corresponding profile and live slots.
