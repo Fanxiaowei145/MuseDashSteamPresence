@@ -52,3 +52,7 @@ Euterpe Hub 上架后，也可通过客户端下载本模组；具体以平台�
 作者：**樊小胃 / Fanxiaowei145**。免费开源，采用 [MIT 许可证](../LICENSE)，欢迎提交 [Issue](https://github.com/Fanxiaowei145/MuseDashSteamPresence/issues) 或改进。
 
 [使用说明](USAGE.md) · [构建说明](BUILD.md) · [更新记录](../CHANGELOG.md)
+
+## Linux / Proton 适配
+
+本 fork 增加了原生 Linux 辅助程序 `PresenceController.bin`，在 Proton/Wine 下直接调用 Steam 原生的 `linux64/steamclient.so` 发送曲名状态，不再依赖 Windows 版 Steam 客户端。原理、构建与部署见 [PROTON.md](PROTON.md)，构建脚本为 `scripts/build-linux.sh`。

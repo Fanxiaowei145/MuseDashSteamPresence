@@ -28,7 +28,7 @@ namespace MuseDashSteamPresence
             if (rest.Equals("settings.xml",StringComparison.OrdinalIgnoreCase) || rest.StartsWith("state/",StringComparison.OrdinalIgnoreCase) || rest.StartsWith("backups/",StringComparison.OrdinalIgnoreCase)) return false;
             // No executable/script under arbitrary subdirectories, and no
             // game/Steam/third-party binaries. All active files are allowlisted.
-            if (rest == "PresenceController.exe" || rest == "MuseDashPresenceSettings.exe") return true;
+            if (rest == "PresenceController.exe" || rest == "PresenceController.bin" || rest == "MuseDashPresenceSettings.exe") return true;
             if (rest == "GameDirectory.ps1" || rest == "disable.ps1" || rest == "enable.ps1" || rest == "Disable.cmd" || rest == "Enable.cmd") return true;
             string ext = Path.GetExtension(rest).ToLowerInvariant();
             return ext == ".md" || ext == ".txt" || ext == ".png" || rest == "LICENSE" || rest == "VERSION";

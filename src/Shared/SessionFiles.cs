@@ -28,8 +28,42 @@ namespace MuseDashSteamPresence
                 finally { gate.ReleaseMutex(); }
             }
         }
+        internal static bool NativeController(string root, out string linuxPath)
+        {
+            linuxPath = null;
+            try
+            {
+                string install = Environment.GetEnvironmentVariable("STEAM_COMPAT_INSTALL_PATH");
+                string client = Environment.GetEnvironmentVariable("STEAM_COMPAT_CLIENT_INSTALL_PATH");
+                if (String.IsNullOrEmpty(install) || String.IsNullOrEmpty(client)) return false;
+                // Wine cannot reliably resolve the Unix path in File.Exists;
+                // check the same folder through the game's Windows path instead.
+                if (!File.Exists(Path.Combine(root, "PresenceController.bin"))) return false;
+                linuxPath = install.TrimEnd('/') + "/UserData/MuseDashSteamPresence/PresenceController.bin";
+                return true;
+            }
+            catch { return false; }
+        }
         internal static Process EnsureController(string root, string session, Process game)
         {
+            string linuxPath;
+            if (NativeController(root, out linuxPath))
+            {
+                // Proton/Wine: the helper is a native Linux executable. Launch
+                // it through Wine's start.exe /unix and return the game process
+                // as a liveness sentinel for callers that track HasExited.
+                string arguments = "/unix \"" + linuxPath.Replace("\"", "") + "\" " +
+                    game.Id + " " + game.StartTime.ToUniversalTime().Ticks + " " + session;
+                Process.Start(new ProcessStartInfo {
+                    FileName = "C:\\windows\\system32\\start.exe",
+                    Arguments = arguments,
+                    WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden
+                });
+                // The native controller enforces a per-session file lock; a
+                // duplicate early/regular launch exits harmlessly.
+                return Process.GetProcessById(game.Id);
+            }
             using (var gate = new Mutex(false, @"Local\MuseDashSteamPresence.Start." + session))
             {
                 try { gate.WaitOne(); } catch (AbandonedMutexException) {}

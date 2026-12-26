@@ -52,3 +52,7 @@ The main DLL bundles its own helper, settings app and early plugin, preparing th
 By **樊小胃 / Fanxiaowei145**. Free and open source under [MIT](LICENSE). [Issues](https://github.com/Fanxiaowei145/MuseDashSteamPresence/issues) and contributions are welcome.
 
 [Build guide](docs/BUILD.md) · [Changelog](CHANGELOG.md)
+
+## Linux / Proton fork
+
+This fork adds a native Linux helper (`PresenceController.bin`) that talks to Steam's native `linux64/steamclient.so` under Proton/Wine, so the Steam friend status works on Linux without a Windows Steam client. See [docs/PROTON.md](docs/PROTON.md) (Chinese) and `scripts/build-linux.sh`.
