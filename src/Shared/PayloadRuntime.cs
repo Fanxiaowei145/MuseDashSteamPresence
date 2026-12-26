@@ -11,6 +11,19 @@ namespace MuseDashSteamPresence
         {
             string session = SessionFiles.JoinOrCreate(root,game);
             string stem = Path.Combine(root,"state",session);
+            string linuxPath;
+            if (SessionFiles.NativeController(root, out linuxPath))
+            {
+                if (!File.Exists(stem+".controller")) return;
+                File.WriteAllText(stem+".stop","Updating this plugin's embedded controller.");
+                try
+                {
+                    for (int i = 0; i < 36 && File.Exists(stem+".controller"); i++) Thread.Sleep(50);
+                    if (File.Exists(stem+".controller")) throw new IOException("Close the old presence controller and restart the game to finish updating.");
+                }
+                finally { if (File.Exists(stem+".stop")) File.Delete(stem+".stop"); }
+                return;
+            }
             try
             {
                 var saved = File.ReadAllLines(stem+".controller");
@@ -43,6 +56,7 @@ namespace MuseDashSteamPresence
                 string main = Path.Combine(gameRoot,"Mods","MuseDashSteamPresence.dll");
                 var plan = PayloadDeployment.Validate(PayloadArchiveReader.Read(main));
                 if (PayloadDeployment.NeedsFile(gameRoot,plan,"UserData/MuseDashSteamPresence/PresenceController.exe")) StopOwnOldController(root,game);
+                else if (SessionFiles.NativeController(root, out _) && PayloadDeployment.NeedsFile(gameRoot,plan,"UserData/MuseDashSteamPresence/PresenceController.bin")) StopOwnOldController(root,game);
                 int changed = PayloadDeployment.Install(gameRoot,plan);
                 if (File.Exists(warning)) File.Delete(warning);
                 if (changed > 0) log("Prepared " + changed + " bundled files locally; no network download.");
